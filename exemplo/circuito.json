@@ -1,0 +1,7 @@
+{
+  "fonte_v": 9,
+  "resistores_serie_ohm": [220, 330],
+  "resistores_paralelo_ohm": [1000, 1000],
+  "divisor_ohm": [10000, 10000],
+  "led": { "fonte_v": 5, "vf_v": 2, "corrente_ma": 20 }
+}
