@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versões
+        run: |
+          rustc --version
+          cargo --version
+      - name: Testes (100% offline)
+        run: cargo test
+      - name: Demo, exemplo e gráfico byte a byte
+        run: |
+          cargo build --release
+          chmod +x bin/ara195
+          ./bin/ara195 demo
+          ./bin/ara195 calcular exemplo/circuito.json
+          ./bin/ara195 cores vermelho vermelho marrom dourado
+          ./bin/ara195 grafico /tmp/ara195-grafico.svg
+          diff assets/grafico.svg /tmp/ara195-grafico.svg
