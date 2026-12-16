@@ -1,0 +1,18 @@
+[package]
+name = "ara195"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 195 Eletrônica do Zero — componentes, circuitos e prototipagem, local e sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara195"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara195"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
